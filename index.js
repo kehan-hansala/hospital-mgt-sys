@@ -7,7 +7,7 @@ require("dotenv").config();
 app.use(express.json());
 
 // Import Routes
-const userRoutes = require("./route/userRoutes");
+const userRoutes = require("./routeS/UserRoutes");
 
 // Database Connection
 mongoose
