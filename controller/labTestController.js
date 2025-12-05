@@ -79,7 +79,49 @@ exports.updateLabTest = async (req, res) =>{
 
     }catch (e){
 
-
     }
 
+};
+
+//upload labTest Records
+
+exports.uploadReport = async (req, res) =>{
+    try{
+        const { reportFile} = req. body;
+
+        const labTest  = await LabTest.findByIdAndUpdate(
+            req.params.id,
+            {
+                reportFile,
+                status: 'completed',
+                updatedDate: Date.now()
+            },
+            {new: true}
+        ).populate("patient doctor");
+
+        if (!labTest) return res.status(404).json({message: "lab test not found"});
+
+        res.status(200).json({
+            message: 'lab test upload successfully',
+            labTest
+        });
+
+    }catch (e){
+        res.status(500).json({message: error.message});
+
+    }
+};
+
+//delete lab test
+
+exports.deleteLabTest = async (req, res) => {
+    try {
+        const labTest = await LabTest.findByIdAndDelete(req.params.id);
+
+        if (!labTest) return res.status(404).json({ message: "Lab test not found" });
+
+        res.status(200).json({ message: "Lab test deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 };
